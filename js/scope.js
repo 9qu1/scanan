@@ -2,7 +2,7 @@
 // ・画面全体を覆う fixed レイヤー。円形マスクの内側だけ HUD が見える
 // ・レティクル中心に一番近い .unit を「ロックオン」して onLock(pid) を返す
 // ・reveal 用に自動でターゲットを舐める autoScan() を持つ
-import { $, easeInOut, sleep, raf } from "./ui.js?v=86d3864";
+import { $, easeInOut, sleep, raf } from "./ui.js?v=7dec939";
 
 export class Scope {
   constructor() {

@@ -1,6 +1,6 @@
 // スキャナン クライアント
-import { $, $$, el, avUrl, fmt, toast, rollNumber, sleep } from "./ui.js?v=86d3864";
-import { Scope } from "./scope.js?v=86d3864";
+import { $, $$, el, avUrl, fmt, toast, rollNumber, sleep } from "./ui.js?v=7dec939";
+import { Scope } from "./scope.js?v=7dec939";
 
 // ★版番号（サーバーが index.html に差し込む）。接続時に名乗り、サーバーの版と違えば読み込み直す
 const MY_BUILD = document.querySelector('meta[name="build"]')?.content || "";
@@ -1180,6 +1180,7 @@ socket.on("state", (v) => {
   if (leftCode && v.code === leftCode) return;       // 出た部屋から遅れて届いた state（出る前に配られたもの）
   clockOffset = Date.now() - v.now;
   const prevPhase = V?.phase;
+  if (["lobby", "end"].includes(prevPhase) && !["lobby", "end"].includes(v.phase)) window.kazoe?.("play"); // 遊ばれた回数
   // 入力が締め切られたのに自分は送っていなかった → 「送れなかった」と思わないように知らせる。
   // ★判定は締め切り後の参加者（parts）で。最後に送った人は、自分が入った input の state を受け取らないまま次へ進むため
   if (V && V.phase === "input" && v.phase !== "input" && v.round === V.round && !["lobby", "end"].includes(v.phase) &&
